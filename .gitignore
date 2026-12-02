@@ -1,0 +1,13 @@
+# Nix build artifacts
+result
+result-*
+
+# Direnv (if you use it)
+.direnv/
+
+# Editor/OS junk
+*.swp
+.DS_Store
+
+# You may want to ignore secrets if they ever end up here
+# secrets/
