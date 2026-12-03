@@ -1,0 +1,300 @@
+environment {
+    QT_QPA_PLATFORM "wayland"
+    XCURSOR_THEME "catppuccin-mocha-sky-cursors"
+    XCURSOR_SIZE "24"
+    XCURSOR_PATH "/usr/share/icons:/usr/share/pixmaps:/home/solverv/.local/share/icons:/home/solverv/.icons"
+}
+
+prefer-no-csd
+screenshot-path null
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+window-rule {
+    match app-id="luciole"
+    background-effect {
+        blur true
+    }
+}
+window-rule {
+    match app-id="luciole"
+    background-effect {
+        blur true
+    }
+}
+
+
+cursor {
+    xcursor-theme "catppuccin-mocha-sky-cursors"
+    xcursor-size 24
+    hide-when-typing
+    hide-after-inactive-ms 1000
+}
+
+gestures {
+    hot-corners {
+        off
+    }
+}
+
+input {
+    keyboard {
+        xkb {
+            layout "br"
+            variant "abnt2"
+        }
+        repeat-delay 600
+        repeat-rate 25
+        numlock
+    }
+
+    touchpad {
+        tap
+        dwt
+        drag-lock
+        natural-scroll
+    }
+}
+
+layout {
+    gaps 10
+
+    default-column-width { proportion 0.55; }
+
+    focus-ring {
+        width 1
+        active-color "#ffffff20"
+        inactive-color "#00000000"
+        urgent-color "#9b000040"
+    }
+
+    border {
+        width 0
+        active-color "#00000000"
+        inactive-color "#00000000"
+    }
+
+    shadow {
+        on
+        softness 15
+        spread 10
+        offset x=0 y=0
+        color "#00000080"
+    }
+}
+
+animations {
+    window-open {
+        duration-ms 270
+        curve "ease-out-expo"
+    }
+
+    window-close {
+        duration-ms 150
+        curve "ease-out-quad"
+    }
+
+    window-movement {
+        spring damping-ratio=1.0 stiffness=500 epsilon=0.0001
+    }
+
+    window-resize {
+        spring damping-ratio=1.0 stiffness=500 epsilon=0.0001
+    }
+
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+}
+
+spawn-sh-at-startup "scxctl start --sched bpfland --args=\"-m performance -w\""
+spawn-at-startup "noctalia"
+spawn-at-startup "equibop"
+spawn-at-startup "/usr/lib/xdg-desktop-portal-wlr"
+spawn-at-startup "xdg-desktop-portal-wlr"
+spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri"
+spawn-sh-at-startup "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+spawn-sh-at-startup "/usr/lib/xdg-desktop-portal -r &"
+spawn-sh-at-startup "/usr/lib/xdg-desktop-portal-wlr &"
+spawn-sh-at-startup "wl-paste --watch cliphist store"
+
+binds {
+    Mod+R { spawn-sh "niri msg action load-config-file"; }
+
+    Mod+F1 { spawn-sh "rofi -show drun -modi drun,run,window,ssh,combi -show-icons"; }
+    Mod+W  { spawn-sh "rofi -show window"; }
+    Mod+P  { spawn-sh "rofi -show run"; }
+    Mod+S  { spawn-sh "rofi -show ssh"; }
+
+    Alt+Space { spawn "kitty"; }
+    Mod+Backspace { spawn "kitty"; }
+    Mod+Y { spawn "kitty" "-e" "yazi"; }
+
+    Mod+D { spawn "equibop"; }
+    Mod+B { spawn "firefox"; }
+    Mod+Shift+C { spawn "code"; }
+    Mod+M { spawn "spotify"; }
+
+    Mod+Shift+E { quit; }
+    Mod+Q { close-window; }
+
+    Mod+Tab { focus-column-right; }
+    Mod+Left { focus-column-left; }
+    Mod+Right { focus-column-right; }
+
+    Alt+Left { focus-column-left; }
+    Alt+Right { focus-column-right; }
+    Alt+Up { focus-window-up; }
+    Alt+Down { focus-window-down; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+    Mod+C { center-column; }
+
+    Mod+Shift+Left { move-column-left; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+Up { move-window-up; }
+    Mod+Shift+Down { move-window-down; }
+
+    Alt+F { maximize-column; }
+    Mod+F { fullscreen-window; }
+
+    Mod+Shift+F { toggle-window-floating; }
+    Mod+O { toggle-overview; }
+
+    Mod+E { expand-column-to-available-width; }
+    Mod+X { switch-preset-column-width; }
+    Mod+N { switch-preset-column-width; }
+    Mod+Shift+Return { toggle-column-tabbed-display; }
+
+    Mod+Up { focus-workspace-up; }
+    Mod+Down { focus-workspace-down; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Ctrl+Up { move-window-to-workspace-up focus=false; }
+    Mod+Ctrl+Down { move-window-to-workspace-down focus=false; }
+
+    Mod+Alt+1 { move-window-to-workspace 1 focus=false; }
+    Mod+Alt+2 { move-window-to-workspace 2 focus=false; }
+    Mod+Alt+3 { move-window-to-workspace 3 focus=false; }
+    Mod+Alt+4 { move-window-to-workspace 4 focus=false; }
+    Mod+Alt+5 { move-window-to-workspace 5 focus=false; }
+    Mod+Alt+6 { move-window-to-workspace 6 focus=false; }
+    Mod+Alt+7 { move-window-to-workspace 7 focus=false; }
+    Mod+Alt+8 { move-window-to-workspace 8 focus=false; }
+    Mod+Alt+9 { move-window-to-workspace 9 focus=false; }
+
+    Mod+Ctrl+Shift+Up { move-column-to-workspace-up focus=false; }
+    Mod+Ctrl+Shift+Down { move-column-to-workspace-down focus=false; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1 focus=false; }
+    Mod+Ctrl+2 { move-column-to-workspace 2 focus=false; }
+    Mod+Ctrl+3 { move-column-to-workspace 3 focus=false; }
+    Mod+Ctrl+4 { move-column-to-workspace 4 focus=false; }
+    Mod+Ctrl+5 { move-column-to-workspace 5 focus=false; }
+    Mod+Ctrl+6 { move-column-to-workspace 6 focus=false; }
+    Mod+Ctrl+7 { move-column-to-workspace 7 focus=false; }
+    Mod+Ctrl+8 { move-column-to-workspace 8 focus=false; }
+    Mod+Ctrl+9 { move-column-to-workspace 9 focus=false; }
+
+    Mod+Comma { focus-monitor-left; }
+    Mod+Period { focus-monitor-right; }
+    Mod+Shift+Comma { move-column-to-monitor-left; }
+    Mod+Shift+Period { move-column-to-monitor-right; }
+
+    Mod+Ctrl+Alt+Up { spawn-sh "niri msg action move-floating-window --y -50"; }
+    Mod+Ctrl+Alt+Down { spawn-sh "niri msg action move-floating-window --y +50"; }
+    Mod+Ctrl+Alt+Left { spawn-sh "niri msg action move-floating-window --x -50"; }
+    Mod+Ctrl+Alt+Right { spawn-sh "niri msg action move-floating-window --x +50"; }
+
+    Mod+Ctrl+Alt+Comma { set-window-height "-10%"; }
+    Mod+Ctrl+Alt+Period { set-window-height "+10%"; }
+    Mod+Ctrl+Alt+Home { set-window-width "-10%"; }
+    Mod+Ctrl+Alt+End { set-window-width "+10%"; }
+
+    Mod+V { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; }
+    Mod+Shift+V { spawn-sh "cliphist wipe"; }
+
+    Alt+F1 { spawn-sh "wayfreeze & sleep 0.1; grim -g \"$(slurp -d)\" - | wl-copy; pkill wayfreeze"; }
+    Alt+F2 { spawn-sh "wayfreeze & sleep 0.1; grim -g \"$(slurp -d)\" ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png; pkill wayfreeze"; }
+
+    Print { screenshot; }
+    Mod+Print { screenshot-screen; }
+    Mod+Shift+Print { screenshot-window; }
+
+    Mod+Z { spawn "noctalia"; }
+
+    Mod+WheelScrollUp cooldown-ms=150 { focus-workspace-up; }
+    Mod+WheelScrollDown cooldown-ms=150 { focus-workspace-down; }
+    Mod+Shift+WheelScrollUp cooldown-ms=150 { move-window-to-workspace-up focus=false; }
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { move-window-to-workspace-down focus=false; }
+}
+
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+window-rule {
+    match title="^(Open|Save|File|Choose|Select).*"
+    open-floating true
+}
+
+window-rule {
+    match app-id="firefox" title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id="org.gnome.Calculator"
+    open-floating true
+}
+
+window-rule {
+    match app-id="pavucontrol"
+    open-floating true
+}
+
+layer-rule {
+    match namespace="rofi"
+    opacity 0.95
+    shadow {
+        on
+        softness 40
+        spread 5
+        offset x=0 y=5
+        color "#00000064"
+    }
+}
+
+layer-rule {
+    match namespace="^notifications$"
+    opacity 0.95
+    shadow {
+        on
+        softness 40
+        spread 5
+        offset x=0 y=5
+        color "#00000064"
+    }
+}
+
+
+include "noctalia.kdl"

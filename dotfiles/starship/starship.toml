@@ -1,0 +1,410 @@
+palette = "noctalia"
+# version: 1.0.0
+add_newline = false
+continuation_prompt = "[▸▹ ](dimmed white)"
+
+format = """($nix_shell$container$fill$git_metrics\n)$cmd_duration\
+$hostname\
+$localip\
+$shlvl\
+$shell\
+$env_var\
+$jobs\
+$sudo\
+$username\
+$character"""
+
+right_format = """
+$singularity\
+$kubernetes\
+$directory\
+$vcsh\
+$fossil_branch\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+$hg_branch\
+$pijul_channel\
+$docker_context\
+$package\
+$c\
+$cmake\
+$cobol\
+$daml\
+$dart\
+$deno\
+$dotnet\
+$elixir\
+$elm\
+$erlang\
+$fennel\
+$golang\
+$guix_shell\
+$haskell\
+$haxe\
+$helm\
+$java\
+$julia\
+$kotlin\
+$gradle\
+$lua\
+$nim\
+$nodejs\
+$ocaml\
+$opa\
+$perl\
+$php\
+$pulumi\
+$purescript\
+$python\
+$raku\
+$rlang\
+$red\
+$ruby\
+$rust\
+$scala\
+$solidity\
+$swift\
+$terraform\
+$vlang\
+$vagrant\
+$zig\
+$buf\
+$conda\
+$meson\
+$spack\
+$memory_usage\
+$aws\
+$gcloud\
+$openstack\
+$azure\
+$crystal\
+$custom\
+$status\
+$os\
+$battery\
+$time"""
+
+command_timeout=99999999999
+
+[fill]
+symbol = ' '
+
+[character]
+format = "$symbol "
+success_symbol = "[>](bold italic bright-yellow)"
+error_symbol = "[](italic purple)"
+vimcmd_symbol = "[](italic dimmed green)"
+# not supported in zsh
+vimcmd_replace_one_symbol = ""
+vimcmd_replace_symbol = ""
+vimcmd_visual_symbol = ""
+
+[env_var.VIMSHELL]
+format = "[$env_value]($style)"
+style = 'green italic'
+
+[sudo]
+format = "[$symbol]($style)"
+style = "bold italic bright-purple"
+symbol = "==>"
+disabled = false
+
+[username]
+style_user = "bright-yellow bold italic"
+style_root = "purple bold italic"
+format = "[⭘ $user]($style) "
+disabled = false
+show_always = false
+
+[directory]
+home_symbol = "~"
+truncation_length = 2
+truncation_symbol = "□ "
+read_only = " ◈"
+use_os_path_sep = true
+style = "italic blue"
+format = '[$path]($style)[$read_only]($read_only_style)'
+repo_root_style = 'bold blue'
+repo_root_format = '[$before_root_path]($before_repo_root_style)[$repo_root]($repo_root_style)[$path]($style)[$read_only]($read_only_style) [△](bold bright-blue)'
+
+
+[cmd_duration]
+min_time = 0
+format = "[$duration ](italic white)"
+
+[jobs]
+format = "[$symbol$number]($style) "
+style = "white"
+symbol = "[▶](blue italic)"
+
+[localip]
+ssh_only = true
+format = " ◯[$localipv4](bold magenta)"
+disabled = false
+
+[time]
+disabled = true
+format = "[ $time]($style)"
+time_format = "%R"
+utc_time_offset = "local"
+style = "italic dimmed white"
+
+[battery]
+format = "[ $percentage $symbol]($style)"
+full_symbol = "█"
+charging_symbol = "[↑](italic bold green)"
+discharging_symbol = "↓"
+unknown_symbol = "░"
+empty_symbol = "▃"
+
+[[battery.display]]
+threshold = 20
+style = "italic bold red"
+
+[[battery.display]]
+threshold = 60
+style = "italic dimmed bright-purple"
+
+[[battery.display]]
+threshold = 70
+style = "italic dimmed yellow"
+
+[git_branch]
+format = " [$branch(:$remote_branch)]($style)"
+symbol = "[△](bold italic bright-blue)"
+style = "italic bright-blue"
+truncation_symbol = "⋯"
+truncation_length = 11
+ignore_branches = ["main", "master"]
+only_attached = true
+
+[git_metrics]
+format = '([▴$added]($added_style))([▿$deleted]($deleted_style))'
+added_style = 'italic dimmed green'
+deleted_style = 'italic dimmed red'
+ignore_submodules = true
+disabled = false
+
+[git_status]
+style = "bold italic bright-blue"
+format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎥]($style))"
+conflicted = "[◪◦](italic bright-magenta)"
+ahead = "[▴│[${count}](bold white)│](italic green)"
+behind = "[▿│[${count}](bold white)│](italic red)"
+diverged = "[◇ ▴┤[${ahead_count}](regular white)│▿┤[${behind_count}](regular white)│](italic bright-magenta)"
+untracked = "[◌◦](italic bright-yellow)"
+stashed = "[◃◈](italic white)"
+modified = "[●◦](italic yellow)"
+staged = "[▪┤[$count](bold white)│](italic bright-cyan)"
+renamed = "[◎◦](italic bright-blue)"
+deleted = "[✕](italic red)"
+
+# ===== LINGUAGENS DE PROGRAMAÇÃO (SEM EXIBIÇÃO DE VERSÃO) =====
+
+[deno]
+format = " [deno](italic) [∫ ](green bold)"
+# removido $version
+
+[lua]
+format = " [lua](italic) [${symbol}]($style)"
+symbol = "⨀ "
+style = "bold bright-yellow"
+
+[nodejs]
+format = " [node](italic) [](bold bright-green)"
+# já não tinha $version
+
+[python]
+format = " [py](italic) [${symbol}]($style)"
+symbol = "[⌉](bold bright-blue)⌊ "
+style = "bold bright-yellow"
+
+[ruby]
+format = " [rb](italic) [${symbol}]($style)"
+symbol = "◆ "
+style = "bold red"
+
+[rust]
+format = " [rs](italic) [$symbol]($style)"
+symbol = "⊃ "
+style = "bold red"
+
+[swift]
+format = " [sw](italic) [${symbol}]($style)"
+symbol = "◁ "
+style = "bold bright-red"
+
+[package]
+format = " [pkg](italic dimmed) [$symbol]($style)"
+symbol = "◨ "
+style = "dimmed yellow italic bold"
+
+# ===== OUTROS MÓDULOS QUE TINHAM VERSÃO =====
+
+[buf]
+format = " [buf](italic) [$symbol $buf_version]($style)"
+symbol = "■ "
+# removi $buf_version? Vou deixar só o símbolo:
+# format = " [buf](italic) [$symbol]($style)"
+
+[c]
+format = " [$symbol($name)]($style)"
+symbol = "ℂ "
+# removi $version e -$version
+
+[dart]
+format = " dart [$symbol ]($style)"
+symbol = "◁◅ "
+# removi $version
+
+[elixir]
+format = " exs [$symbol OTP $otp_version ]($style)"
+symbol = "△ "
+# removi $version, mantive $otp_version? Vou remover também, mas como é OTP, talvez queira manter. Por segurança, removi:
+# format = " exs [$symbol ]($style)"
+
+[elm]
+format = " elm [$symbol ]($style)"
+symbol = "◩ "
+
+[golang]
+format = " go [$symbol ]($style)"
+symbol = "∩ "
+
+[haskell]
+format = " hs [$symbol ]($style)"
+symbol = "❯λ "
+
+[java]
+format = " java [${symbol} ]($style)"
+symbol = "∪ "
+
+[julia]
+format = " jl [$symbol ]($style)"
+symbol = "◎ "
+
+[nim]
+format = " nim [$symbol ]($style)"
+symbol = "▴▲▴ "
+
+# ===== OUTROS =====
+
+[memory_usage]
+symbol = "▪▫▪ "
+format = " mem [${ram}( ${swap})]($style)"
+
+[nix_shell]
+style = 'bold italic dimmed blue'
+symbol = '✶'
+format = '[$symbol nix⎪$state⎪]($style) [$name](italic dimmed white)'
+impure_msg = '[⌽](bold dimmed red)'
+pure_msg = '[⌾](bold dimmed green)'
+unknown_msg = '[◌](bold dimmed yellow)'
+
+[spack]
+symbol = "◇ "
+format = " spack [$symbol$environment]($style)"
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# >>> NOCTALIA STARSHIP PALETTE >>>
+# Noctalia Starship Palette (wallpaper-based)
+# Generated by Noctalia - do not edit manually
+
+[palettes.noctalia]
+# Standard colors
+blue      = "#a9cdd1"
+red       = "#ffb4ab"
+green     = "#bbc9ca"
+yellow    = "#d1c0e0"
+cyan      = "#bbc9ca"
+magenta   = "#a9cdd1"
+white     = "#e3e2e2"
+black     = "#121414"
+
+# Extended palette (Catppuccin-compatible names)
+rosewater = "#d1c0e0"
+flamingo  = "#d1c0e0"
+pink      = "#a9cdd1"
+mauve     = "#426468"
+maroon    = "#ffb4ab"
+peach     = "#d1c0e0"
+teal      = "#bbc9ca"
+sky       = "#bbc9ca"
+sapphire  = "#bbc9ca"
+lavender  = "#426468"
+
+# Text shades
+text      = "#e3e2e2"
+subtext1  = "#c1c8c8"
+subtext0  = "#8b9293"
+
+# Surface shades
+overlay2  = "#8b9293"
+overlay1  = "#c1c8c8"
+overlay0  = "#414849"
+surface2  = "#414849"
+surface1  = "#121414"
+surface0  = "#121414"
+base      = "#121414"
+mantle    = "#121414"
+crust     = "#372c44"
+# <<< NOCTALIA STARSHIP PALETTE <<<

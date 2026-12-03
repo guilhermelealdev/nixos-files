@@ -1,0 +1,116 @@
+* {
+    /* Paleta Catppuccin Mocha */
+    base:       #1e1e2e; /* Fundo principal */
+    mantle:     #181825; /* Fundo secundário (sidebar/inputs) */
+    surface0:   #313244; /* Bordas sutis e hover */
+    surface1:   #45475a; /* Seleção ativa */
+    overlay0:   #6c7086; /* Placeholder */
+    text:       #cdd6f4; /* Texto principal */
+    subtext0:   #a6adc8; /* Texto secundário */
+    mauve:      #cba6f7; /* Cor de destaque (Accent) */
+
+    background-color: transparent;
+    text-color:       var(text);
+    border-color:     transparent;
+    margin:           0px;
+    padding:          0px;
+    spacing:          0px;
+}
+
+window {
+    background-color: var(base);
+    border:           1px;
+    border-color:     var(surface0);
+    border-radius:    12px;
+    padding:          18px;
+    width:            720px;
+    location:         center;
+    anchor:           center;
+}
+
+mainbox {
+    orientation:      horizontal;
+    children:         [ mode-switcher, content-box ];
+    spacing:          16px;
+}
+
+mode-switcher {
+    orientation:      vertical;
+    spacing:          8px;
+    width:            46px;
+}
+
+button {
+    padding:          10px 0px;
+    background-color: var(mantle);
+    text-color:       var(subtext0);
+    border-radius:    8px;
+    font:             "FiraCode Nerd Font 14";
+    horizontal-align: 0.5;
+    vertical-align:   0.5;
+}
+
+button selected {
+    background-color: var(mauve);
+    text-color:       var(mantle);
+}
+
+content-box {
+    orientation:      vertical;
+    children:         [ inputbar, listview ];
+    spacing:          12px;
+}
+
+inputbar {
+    children:         [ prompt, entry ];
+    background-color: var(mantle);
+    border:           1px;
+    border-color:     var(surface0);
+    border-radius:    8px;
+    padding:          10px 14px;
+    spacing:          10px;
+}
+
+prompt {
+    text-color:       var(mauve);
+    font:             "FiraCode Nerd Font Bold 12";
+    vertical-align:   0.5;
+}
+
+entry {
+    text-color:        var(text);
+    placeholder:       "Pesquisar...";
+    placeholder-color: var(overlay0);
+    font:              "FiraCode Nerd Font 11";
+    vertical-align:    0.5;
+}
+
+listview {
+    lines:            7;
+    spacing:          4px;
+    dynamic:          true;
+}
+
+element {
+    background-color: transparent;
+    text-color:       var(subtext0);
+    padding:          8px 12px;
+    border-radius:    8px;
+}
+
+element selected {
+    background-color: var(surface0);
+    text-color:       var(text);
+}
+
+element-text {
+    text-color:       inherit;
+    font:             "FiraCode Nerd Font 11";
+    vertical-align:   0.5;
+}
+
+element-icon {
+    size:             1.4em;
+    margin:           0px 12px 0px 0px;
+    vertical-align:   0.5;
+}
