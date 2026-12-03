@@ -8,14 +8,12 @@
     docker            # Docker engine
     mariadb           # MariaDB client tools
 
-    # Rust and Go toolchains
+    gcc
     rustc
     cargo
     rust-analyzer
     go
     nodejs
-
-    # Python 3
     python3
 
     # Eclipse IDE for Enterprise Java
