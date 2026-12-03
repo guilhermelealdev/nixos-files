@@ -2,7 +2,6 @@
 { config, pkgs, inputs, ... }:
 
 let
-  # Define the absolute path to your dotfiles repository.
   dotfiles = "${config.home.homeDirectory}/.config/nixos-files/dotfiles";
 in
 {
@@ -26,18 +25,13 @@ in
     x11.enable = true;
   };
 
-  # Dotfiles management using mkOutOfStoreSymlink.
-  # This creates symlinks to your repo, keeping them writable and editable.
   xdg.configFile = {
-    # "fastfetch" was removed to use the default app config.
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
     "rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/rofi";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
     "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
-
-    # Niri config and starship are files, not directories.
     "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
     "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
   };

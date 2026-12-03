@@ -1,4 +1,3 @@
-#mudei
 {
   description = "NixOS configuration with flakes and Home Manager";
 
@@ -33,8 +32,6 @@
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.extraSpecialArgs = { inherit inputs; };
-          
-          # Automatically replace existing .backup files instead of failing the build.
           home-manager.backupFileExtension = "backup";
           home-manager.overwriteBackup = true;
           

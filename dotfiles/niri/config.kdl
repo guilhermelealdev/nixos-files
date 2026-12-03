@@ -115,7 +115,7 @@ animations {
 
 spawn-sh-at-startup "scxctl start --sched bpfland --args=\"-m performance -w\""
 spawn-at-startup "noctalia"
-spawn-at-startup "discord"
+spawn-at-startup "equibop"
 spawn-at-startup "/usr/lib/xdg-desktop-portal-wlr"
 spawn-at-startup "xdg-desktop-portal-wlr"
 spawn-sh-at-startup "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=niri"
@@ -136,7 +136,7 @@ binds {
     Mod+Backspace { spawn "kitty"; }
     Mod+Y { spawn "kitty" "-e" "yazi"; }
 
-    Mod+D { spawn "discord"; }
+    Mod+D { spawn "equibop"; }
     Mod+B { spawn "firefox"; }
     Mod+Shift+C { spawn "code"; }
     Mod+M { spawn "spotify"; }
