@@ -16,9 +16,9 @@
     nodejs
 
     # Python 3
-    python3           # <--- Aqui garante que é o python3
+    python3
 
-    # Eclipse IDE for Enterprise Java (base para o Spring Tools)
+    # Eclipse IDE for Enterprise Java
     eclipses.eclipse-jee
   ];
 

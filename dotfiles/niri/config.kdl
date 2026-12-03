@@ -1,6 +1,6 @@
 environment {
     QT_QPA_PLATFORM "wayland"
-    XCURSOR_THEME "catppuccin-macchiato-blue-cursors"
+    XCURSOR_THEME "catppuccin-mocha-sky-cursors"
     XCURSOR_SIZE "24"
     XCURSOR_PATH "/usr/share/icons:/usr/share/pixmaps:/home/solverv/.local/share/icons:/home/solverv/.icons"
 }
@@ -12,8 +12,22 @@ hotkey-overlay {
     skip-at-startup
 }
 
+window-rule {
+    match app-id="luciole"
+    background-effect {
+        blur true
+    }
+}
+window-rule {
+    match app-id="luciole"
+    background-effect {
+        blur true
+    }
+}
+
+
 cursor {
-    xcursor-theme "catppuccin-macchiato-blue-cursors"
+    xcursor-theme "catppuccin-mocha-sky-cursors"
     xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 1000
@@ -281,5 +295,6 @@ layer-rule {
         color "#00000064"
     }
 }
+
 
 include "noctalia.kdl"

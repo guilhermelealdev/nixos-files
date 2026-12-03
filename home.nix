@@ -1,5 +1,10 @@
+#mudei
 { config, pkgs, inputs, ... }:
 
+let
+  # Define the absolute path to your dotfiles repository.
+  dotfiles = "${config.home.homeDirectory}/.config/nixos-files/dotfiles";
+in
 {
   home.username = "solverv";
   home.homeDirectory = "/home/solverv";
@@ -8,36 +13,33 @@
   home.sessionVariables = {
     EDITOR = "nvim";
     VISUAL = "nvim";
+    FILE_MANAGER = "luciole";
   };
 
   # Catppuccin Sky cursor.
   home.pointerCursor = {
     enable = true;
-    name = "catppuccin-mocha-sky-cursors";
     package = pkgs.catppuccin-cursors.mochaSky;
+    name = "catppuccin-mocha-sky-cursors";
     size = 24;
     gtk.enable = true;
+    x11.enable = true;
   };
 
-  # Dotfiles management.
-  # We link entire directories to ensure subfolders (like themes and shaders) are copied.
+  # Dotfiles management using mkOutOfStoreSymlink.
+  # This creates symlinks to your repo, keeping them writable and editable.
   xdg.configFile = {
-    "fastfetch".source = ./dotfiles/fastfetch;
-    "cava".source = ./dotfiles/cava;
-    "nvim".source = ./dotfiles/nvim;
-    "kitty".source = ./dotfiles/kitty;
-    "rofi".source = ./dotfiles/rofi;
-    "yazi".source = ./dotfiles/yazi;
-    "kew".source = ./dotfiles/kew;
-    "niri".source = ./dotfiles/niri; # Apontando para a pasta dentro de dotfiles
-    "starship.toml".source = ./dotfiles/starship/starship.toml;
-  };
+    # "fastfetch" was removed to use the default app config.
+    "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
+    "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
+    "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
+    "rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/rofi";
+    "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
+    "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
 
-  programs.starship = {
-    enable = true;
-    # Nota: O Home Manager pode gerar um starship.toml próprio.
-    # Se o seu customizado não estiver sendo lido, podemos remover o enable e deixar só o xdg.configFile.
-    settings = { };
+    # Niri config and starship are files, not directories.
+    "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
+    "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
   };
 
   programs.fish = {
@@ -72,6 +74,9 @@
     pkgs.bat
     pkgs.python3
     pkgs.lua
+    pkgs.starship
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
+    pkgs.kew 
   ];
 }

@@ -4,6 +4,7 @@
   environment.systemPackages = with pkgs; [
     discord
     neovim
+    spotify
     yazi
     ani-cli
     proton-pass
@@ -17,6 +18,10 @@
     grim
     slurp
     wayfreeze
+
+    # Music player
+    kew
+    spotify
   ];
 
   # LazyVim is not a package; configure manually in ~/.config/nvim.
