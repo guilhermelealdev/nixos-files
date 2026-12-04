@@ -11,3 +11,4 @@ result-*
 
 # You may want to ignore secrets if they ever end up here
 # secrets/
+hardware-configuration.nix

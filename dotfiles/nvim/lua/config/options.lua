@@ -3,6 +3,9 @@
 -- Add any additional options here
 --
 
+
+
+
 -- Set Space as your leader key (if not already set)
 vim.g.mapleader = " "
 
