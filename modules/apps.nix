@@ -4,7 +4,6 @@
   environment.systemPackages = with pkgs; [
     equibop
     neovim
-    spotify
     yazi
     ani-cli
     proton-pass

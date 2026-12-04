@@ -35,6 +35,7 @@ in
     "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
     "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
     "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
+     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
   };
 
   programs.fish = {
@@ -55,6 +56,15 @@ in
         cd $dir; or return
         nix flake update; or return
         sudo nixos-rebuild switch --flake $dir#nixos
+      '';
+
+      sync = ''
+        set -l dir ~/.config/nixos-files
+        cd $dir; or return
+        git add .
+        git commit -m "Auto sync: "(date +%Y-%m-%d_%H:%M:%S) || true
+        git pull --rebase || true
+        git push
       '';
     };
     interactiveShellInit = ''
