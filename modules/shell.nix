@@ -12,7 +12,7 @@
     btop
     fastfetch
     cava
-    cmatrix            
-    asciiquarium      
+    cmatrix
+    asciiquarium
   ];
 }

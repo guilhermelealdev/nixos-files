@@ -13,6 +13,7 @@ in
     EDITOR = "nvim";
     VISUAL = "nvim";
     FILE_MANAGER = "luciole";
+    QT_QPA_PLATFORM = "xcb";
   };
 
   # Catppuccin Sky cursor.
@@ -71,6 +72,7 @@ in
     pkgs.starship
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pkgs.kew 
+    pkgs.kew
+    pkgs.dbeaver-bin
   ];
 }

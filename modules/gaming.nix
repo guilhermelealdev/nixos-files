@@ -16,5 +16,8 @@
     protonup-qt
     prismlauncher
     lutris
+    melonds
+    azahar
+    appimage-run
   ];
  }
