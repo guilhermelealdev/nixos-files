@@ -18,7 +18,6 @@
       url = "github:noctalia-dev/luciole";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
   };
 
   outputs = { self, nixpkgs, home-manager, zen-browser, luciole, ... }@inputs: {

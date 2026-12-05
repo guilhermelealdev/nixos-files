@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
   programs.steam = {
@@ -19,5 +19,6 @@
     melonds
     azahar
     appimage-run
+    inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
- }
+}
