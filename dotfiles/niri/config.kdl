@@ -5,6 +5,10 @@ environment {
     XCURSOR_PATH "/usr/share/icons:/usr/share/pixmaps:/home/solverv/.local/share/icons:/home/solverv/.icons"
 }
 
+output "HDMI-A-1" {
+    mode "1920x1080@100.000"
+}
+
 prefer-no-csd
 screenshot-path null
 
