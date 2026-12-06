@@ -1,5 +1,3 @@
-#mudei
-
 { config, pkgs, inputs, ... }:
 
 {
@@ -18,7 +16,6 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
   nix.settings.max-jobs = "auto";
   nix.settings.cores = 0;
 
@@ -46,6 +43,24 @@
 
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowBroken = true;
+
+  zramSwap = {
+    enable = true;
+    algorithm = "zstd";
+    memoryPercent = 50;
+  };
+
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 180;
+    "vm.page-cluster" = 0;
+    "vm.dirty_ratio" = 10;
+    "vm.dirty_background_ratio" = 5;
+    "net.core.default_qdisc" = "cake";
+    "net.ipv4.tcp_congestion_control" = "bbr";
+  };
+
+  systemd.oomd.enable = true;
+  services.fstrim.enable = true;
 
   system.stateVersion = "27.05";
 }

@@ -19,6 +19,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    mocktail = {
+    url = "github:komaruworld/mocktail";
+    inputs.nixpkgs.follows = "nixpkgs";
+   };
   };
 
   outputs = { self, nixpkgs, home-manager, zen-browser, luciole, ... }@inputs: {

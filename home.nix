@@ -35,7 +35,17 @@ in
     "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
     "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
     "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
-     "fastfetch".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
+    "fastfetch/config.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch/config.jsonc";
+    "fastfetch/themes/noctalia.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch/themes/noctalia.jsonc";
+    };
+
+    xdg.desktopEntries.mocktail = {
+    name = "Mocktail";
+    comment = "Roblox compatibility runtime";
+    exec = "${inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/mocktail";
+    icon = "mocktail"; # Opcional
+    terminal = false;
+    categories = [ "Game" ];
   };
 
   programs.fish = {

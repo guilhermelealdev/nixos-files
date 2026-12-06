@@ -6,7 +6,6 @@
     remotePlay.openFirewall = true;
     dedicatedServer.openFirewall = true;
 
-    # Mitigate black window issue with xwayland-satellite.
     package = pkgs.steam.override {
       extraArgs = "-cef-disable-gpu-compositing";
     };
@@ -20,4 +19,4 @@
     azahar
     appimage-run
   ];
- }
+}
