@@ -25,7 +25,11 @@ in
   };
 
   xdg.configFile = {
-    # "fastfetch" foi removido daqui.
+    # Aponta para a pasta do repositório
+        "fastfetch" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
+      force = true;
+        };
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
