@@ -1,12 +1,17 @@
-{ config, pkgs, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   environment.systemPackages = with pkgs; [
-    vscodium          # VS Code Open Source build
-    jdk21             # Java
-    spring-boot-cli   # Spring Boot CLI
-    docker            # Docker engine
-    mariadb           # MariaDB client tools
+    vscodium
+    jdk21
+    spring-boot-cli
+    docker
+    mariadb
 
     gcc
     rustc
@@ -14,18 +19,29 @@
     rust-analyzer
     go
     nodejs
-    python3
 
-    # Eclipse IDE for Enterprise Java
+    statix
+    nixfmt
+
     eclipses.eclipse-jee
   ];
 
-  # MariaDB server.
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    openssl
+    glibc
+  ];
+
   services.mysql = {
     enable = true;
     package = pkgs.mariadb;
   };
 
-  # Docker engine.
   virtualisation.docker.enable = true;
+
+  systemd.services.docker.wantedBy = lib.mkForce [ ];
+  systemd.services.mysql.wantedBy = lib.mkForce [ ];
 }
+

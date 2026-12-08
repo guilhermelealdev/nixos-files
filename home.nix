@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   dotfiles = "${config.home.homeDirectory}/.config/nixos-files/dotfiles";
@@ -13,6 +18,8 @@ in
     VISUAL = "nvim";
     FILE_MANAGER = "luciole";
     QT_QPA_PLATFORM = "xcb";
+    LIBVA_DRIVER_NAME = "nvidia";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
   };
 
   home.pointerCursor = {
@@ -25,11 +32,10 @@ in
   };
 
   xdg.configFile = {
-    # Aponta para a pasta do repositório
-        "fastfetch" = {
+    "fastfetch" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
       force = true;
-        };
+    };
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
@@ -87,3 +93,4 @@ in
     categories = [ "Game" ];
   };
 }
+

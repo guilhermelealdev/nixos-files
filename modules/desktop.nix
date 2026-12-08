@@ -13,7 +13,6 @@
     enable = true;
     extraPortals = with pkgs; [
       xdg-desktop-portal-gtk
-      xdg-desktop-portal-wlr
     ];
   };
 
@@ -26,17 +25,14 @@
     noctalia
     catppuccin-cursors.mochaSky
 
-    # Media and CLI tools
     mpv
     imv
     zathura
     obs-studio
 
-    # Bridge for X11 apps
     xwayland-satellite
   ];
 
-  # Noctalia Greeter (mantido).
   services.displayManager.noctalia-greeter.enable = true;
 
   services.displayManager.autoLogin = {
@@ -46,3 +42,4 @@
 
   services.displayManager.defaultSession = "niri";
 }
+
