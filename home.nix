@@ -1,4 +1,3 @@
-#mudei
 { config, pkgs, inputs, ... }:
 
 let
@@ -16,7 +15,6 @@ in
     QT_QPA_PLATFORM = "xcb";
   };
 
-  # Catppuccin Sky cursor.
   home.pointerCursor = {
     enable = true;
     package = pkgs.catppuccin-cursors.mochaSky;
@@ -27,6 +25,11 @@ in
   };
 
   xdg.configFile = {
+    # Aponta para a pasta do repositório
+        "fastfetch" = {
+      source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
+      force = true;
+        };
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
@@ -35,17 +38,6 @@ in
     "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
     "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
     "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
-    "fastfetch/config.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch/config.jsonc";
-    "fastfetch/themes/noctalia.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch/themes/noctalia.jsonc";
-    };
-
-    xdg.desktopEntries.mocktail = {
-    name = "Mocktail";
-    comment = "Roblox compatibility runtime";
-    exec = "${inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/mocktail";
-    icon = "mocktail"; # Opcional
-    terminal = false;
-    categories = [ "Game" ];
   };
 
   programs.fish = {
@@ -67,15 +59,6 @@ in
         nix flake update; or return
         sudo nixos-rebuild switch --flake $dir#nixos
       '';
-
-      sync = ''
-        set -l dir ~/.config/nixos-files
-        cd $dir; or return
-        git add .
-        git commit -m "Auto sync: "(date +%Y-%m-%d_%H:%M:%S) || true
-        git pull --rebase || true
-        git push
-      '';
     };
     interactiveShellInit = ''
       function fish_greeting
@@ -92,7 +75,16 @@ in
     pkgs.starship
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pkgs.kew
     pkgs.dbeaver-bin
+
   ];
+
+  xdg.desktopEntries.mocktail = {
+    name = "Mocktail";
+    comment = "Roblox compatibility runtime";
+    exec = "${inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/mocktail";
+    icon = "applications-games";
+    terminal = false;
+    categories = [ "Game" ];
+  };
 }

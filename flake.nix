@@ -20,12 +20,12 @@
     };
 
     mocktail = {
-    url = "github:komaruworld/mocktail";
-    inputs.nixpkgs.follows = "nixpkgs";
-   };
+      url = "github:komaruworld/mocktail";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, zen-browser, luciole, ... }@inputs: {
+  outputs = { self, nixpkgs, home-manager, zen-browser, luciole, mocktail, ... }@inputs: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };

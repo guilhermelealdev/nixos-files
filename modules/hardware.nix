@@ -1,14 +1,20 @@
 { config, pkgs, ... }:
 
 {
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   hardware.enableAllFirmware = true;
   hardware.usb-modeswitch.enable = true;
-  boot.kernelModules = [ "rtw88_8188gu" ];
+  boot.kernelModules = [ "rtw88_8188gu" "tcp_bbr" ];
 
   hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
+
+  # Network optimizations
+  boot.kernel.sysctl = {
+    "net.ipv4.tcp_congestion_control" = "bbr";
+    "net.core.default_qdisc" = "cake";
+  };
 
   services.xserver.videoDrivers = [ "nvidia" ];
   hardware.nvidia = {
