@@ -28,4 +28,3 @@
 
   powerManagement.cpuFreqGovernor = "performance";
 }
-
