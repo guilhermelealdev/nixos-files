@@ -1,13 +1,15 @@
 { config, pkgs, ... }:
 
 {
-  boot.kernelPackages = pkgs.linuxPackages_6_18;
+  boot.kernelPackages = pkgs.linuxPackages_zen;
 
   hardware.enableAllFirmware = true;
   hardware.usb-modeswitch.enable = true;
-  boot.kernelModules = [ "rtw88_8188gu" "tcp_bbr" ];
+  boot.kernelModules = [
+    "rtw88_8188gu"
+    "tcp_bbr"
+  ];
 
-  hardware.enableRedistributableFirmware = true;
   hardware.graphics.enable = true;
 
   boot.kernel.sysctl = {
@@ -26,3 +28,4 @@
 
   powerManagement.cpuFreqGovernor = "performance";
 }
+

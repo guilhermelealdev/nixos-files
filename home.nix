@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
   dotfiles = "${config.home.homeDirectory}/.config/nixos-files/dotfiles";
@@ -88,3 +93,4 @@ in
     categories = [ "Game" ];
   };
 }
+

@@ -1,4 +1,9 @@
-{ config, pkgs, inputs, ... }:
+{
+  config,
+  pkgs,
+  inputs,
+  ...
+}:
 
 {
   imports = [
@@ -15,8 +20,11 @@
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
-  
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
   nix.settings.max-jobs = "auto";
   nix.settings.cores = 0;
   nix.daemonCPUSchedPolicy = "idle";
@@ -39,18 +47,25 @@
   users.users."solverv" = {
     isNormalUser = true;
     description = "Solverv";
-    extraGroups = [ "networkmanager" "wheel" "docker" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+      "docker"
+    ];
     shell = pkgs.fish;
   };
 
-  fileSystems."/".options = [ "noatime" "commit=60" ];
+  fileSystems."/".options = [
+    "noatime"
+    "commit=60"
+  ];
 
   zramSwap = {
     enable = true;
     algorithm = "zstd";
     memoryPercent = 50;
   };
-  
+
   systemd.oomd.enable = true;
   services.fstrim.enable = true;
 
@@ -61,8 +76,31 @@
     "vm.dirty_background_ratio" = 5;
   };
 
+  services.graphical-desktop.enable = true;
+
+  environment.etc."nvidia/nvidia-application-profiles-rc.d/50-limit-free-buffer-pool-in-wayland-compositors.json".text =
+    ''
+      {
+        "rules": [
+          {
+            "pattern": { "feature": "procname", "matches": "niri" },
+            "profile": "Limit Free Buffer Pool On Wayland Compositors"
+          }
+        ],
+        "profiles": [
+          {
+            "name": "Limit Free Buffer Pool On Wayland Compositors",
+            "settings": [
+              { "key": "GLVidHeapReuseRatio", "value": 0 }
+            ]
+          }
+        ]
+      }
+    '';
+
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowBroken = true;
 
   system.stateVersion = "27.05";
 }
+
