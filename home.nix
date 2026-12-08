@@ -13,6 +13,8 @@ in
     VISUAL = "nvim";
     FILE_MANAGER = "luciole";
     QT_QPA_PLATFORM = "xcb";
+    LIBVA_DRIVER_NAME = "nvidia";
+    MOZ_DISABLE_RDD_SANDBOX = "1";
   };
 
   home.pointerCursor = {
@@ -25,11 +27,10 @@ in
   };
 
   xdg.configFile = {
-    # Aponta para a pasta do repositório
-        "fastfetch" = {
+    "fastfetch" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
       force = true;
-        };
+    };
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
@@ -76,7 +77,6 @@ in
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     pkgs.dbeaver-bin
-
   ];
 
   xdg.desktopEntries.mocktail = {

@@ -19,6 +19,7 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.settings.max-jobs = "auto";
   nix.settings.cores = 0;
+  nix.daemonCPUSchedPolicy = "idle";
 
   time.timeZone = "America/Sao_Paulo";
 
@@ -42,7 +43,6 @@
     shell = pkgs.fish;
   };
 
-  # Adiciona as opções de otimização do SSD (ext4) ao ponto de montagem raiz
   fileSystems."/".options = [ "noatime" "commit=60" ];
 
   zramSwap = {
