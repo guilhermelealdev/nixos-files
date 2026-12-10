@@ -21,7 +21,6 @@
 
   environment.systemPackages = with pkgs; [
     kitty
-    rofi
     noctalia
     catppuccin-cursors.mochaSky
 
@@ -42,4 +41,3 @@
 
   services.displayManager.defaultSession = "niri";
 }
-

@@ -22,13 +22,6 @@ window-rule {
         blur true
     }
 }
-window-rule {
-    match app-id="luciole"
-    background-effect {
-        blur true
-    }
-}
-
 
 cursor {
     xcursor-theme "catppuccin-mocha-sky-cursors"
@@ -131,10 +124,10 @@ spawn-sh-at-startup "wl-paste --watch cliphist store"
 binds {
     Mod+R { spawn-sh "niri msg action load-config-file"; }
 
-    Mod+F1 { spawn-sh "rofi -show drun -modi drun,run,window,ssh,combi -show-icons"; }
-    Mod+W  { spawn-sh "rofi -show window"; }
-    Mod+P  { spawn-sh "rofi -show run"; }
-    Mod+S  { spawn-sh "rofi -show ssh"; }
+    Mod+F1 { spawn "fuzzel"; }
+    Mod+W  { spawn "fuzzel" "--show" "windows"; }
+    Mod+P  { spawn "fuzzel" "--show" "run"; }
+    Mod+S  { spawn "fuzzel" "--show" "ssh"; } 
 
     Alt+Space { spawn "kitty"; }
     Mod+Backspace { spawn "kitty"; }
@@ -233,7 +226,7 @@ binds {
     Mod+Ctrl+Alt+Home { set-window-width "-10%"; }
     Mod+Ctrl+Alt+End { set-window-width "+10%"; }
 
-    Mod+V { spawn-sh "cliphist list | rofi -dmenu | cliphist decode | wl-copy"; }
+    Mod+V { spawn "fuzzel" "--show" "clipboard"; }
     Mod+Shift+V { spawn-sh "cliphist wipe"; }
 
     Alt+F1 { spawn-sh "wayfreeze & sleep 0.1; grim -g \"$(slurp -d)\" - | wl-copy; pkill wayfreeze"; }
@@ -277,14 +270,13 @@ window-rule {
 }
 
 layer-rule {
-    match namespace="rofi"
-    opacity 0.95
+    match namespace="^fuzzel$"
     shadow {
         on
-        softness 40
-        spread 5
-        offset x=0 y=5
-        color "#00000064"
+        softness 0
+        spread 4
+        offset x=6 y=6
+        color "#000000cc"
     }
 }
 
@@ -299,6 +291,5 @@ layer-rule {
         color "#00000064"
     }
 }
-
 
 include "noctalia.kdl"

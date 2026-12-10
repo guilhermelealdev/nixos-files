@@ -7,11 +7,72 @@
 
 let
   dotfiles = "${config.home.homeDirectory}/.config/nixos-files/dotfiles";
+
+  mocktail-stable =
+    inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (old: {
+        postInstall = (old.postInstall or "") + ''
+          rm -f $out/share/applications/*.desktop
+        '';
+      });
+
+  mocktail-nightly =
+    inputs.mocktail-nightly.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+      (old: {
+        postInstall = (old.postInstall or "") + ''
+          rm -f $out/share/applications/*.desktop
+        '';
+      });
 in
 {
   home.username = "solverv";
   home.homeDirectory = "/home/solverv";
   home.stateVersion = "27.05";
+
+  programs.fuzzel = {
+    enable = true;
+    settings = {
+      main = {
+        font = "FiraCode Nerd Font:size=13";
+        dpi-aware = "no";
+        prompt = ''"󰍉  "'';
+        placeholder = "run...";
+        lines = 10;
+        width = 62;
+        horizontal-pad = 24;
+        vertical-pad = 20;
+        inner-pad = 16;
+        line-height = 32;
+        image-size-ratio = 0.45;
+        letter-spacing = 0;
+        layer = "overlay";
+        exit-on-keyboard-focus-loss = "yes";
+      };
+      colors = {
+        background = "090a0cf2";
+        text = "d4d4d8ff";
+        prompt = "b48beaff";
+        placeholder = "52525bff";
+        input = "f4f4f5ff";
+        match = "c4b5fdff";
+        selection = "1f1d2bff";
+        selection-text = "fafafaff";
+        selection-match = "c4b5fdff";
+      };
+      border = {
+        width = 0;
+        radius = 6;
+      };
+      key-bindings = {
+        cancel = "Escape Control+g";
+        execute = "Return KP_Enter Control+y";
+        prev = "Up Control+p Control+k";
+        next = "Down Control+n Control+j";
+        prev-with-wrap = "none";
+        next-with-wrap = "none";
+      };
+    };
+  };
 
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -39,7 +100,6 @@ in
     "cava".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/cava";
     "nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/nvim";
     "kitty".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kitty";
-    "rofi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/rofi";
     "yazi".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/yazi";
     "kew".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/kew";
     "niri/config.kdl".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/niri/config.kdl";
@@ -53,6 +113,7 @@ in
       ls = "eza --icons --group-directories-first";
       lt = "eza --tree --level=2 --icons";
       clean = "sudo nix-collect-garbage -d";
+      music = "yt-dlp -x --audio-format mp3 --audio-quality 0 -f bestaudio --embed-metadata --embed-thumbnail --output '%(title)s.%(ext)s' -P ~/Music";
     };
     functions = {
       rebuild = ''
@@ -79,18 +140,32 @@ in
     pkgs.python3
     pkgs.lua
     pkgs.starship
+    pkgs.yt-dlp
+    pkgs.ffmpeg
+    pkgs.dbeaver-bin
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
-    pkgs.dbeaver-bin
+    mocktail-stable
+    mocktail-nightly
   ];
 
-  xdg.desktopEntries.mocktail = {
-    name = "Mocktail";
-    comment = "Roblox compatibility runtime";
-    exec = "${inputs.mocktail.packages.${pkgs.stdenv.hostPlatform.system}.default}/bin/mocktail";
-    icon = "applications-games";
-    terminal = false;
-    categories = [ "Game" ];
+  xdg.desktopEntries = {
+    mocktail-stable = {
+      name = "Mocktail (stable)";
+      comment = "Roblox compatibility runtime (Stable)";
+      exec = "${mocktail-stable}/bin/mocktail";
+      icon = "mocktail";
+      terminal = false;
+      categories = [ "Game" ];
+    };
+
+    mocktail-nightly = {
+      name = "Mocktail (nightly)";
+      comment = "Roblox compatibility runtime (Nightly)";
+      exec = "${mocktail-nightly}/bin/mocktail";
+      icon = "mocktail";
+      terminal = false;
+      categories = [ "Game" ];
+    };
   };
 }
-

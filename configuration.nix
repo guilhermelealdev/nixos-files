@@ -21,13 +21,27 @@
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
-  nix.settings.max-jobs = "auto";
-  nix.settings.cores = 0;
-  nix.daemonCPUSchedPolicy = "idle";
+  nix.settings = {
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    max-jobs = 2;
+    cores = 2;
+    substituters = [
+      "https://cache.nixos.org?priority=10"
+      "https://noctalia.cachix.org"
+      "https://walker.cachix.org"
+      "https://walker-git.cachix.org"
+    ];
+    trusted-public-keys = [
+      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
+      "walker.cachix.org-1:fG8q+uAaMqhsMxWjwvk0IMb4mFPFLqHjuvfwQxE4oJM="
+      "walker-git.cachix.org-1:vmC0ocfPWh0S/vRAQGtChuiZBTAe4wiKDeyyXM0/7pM="
+    ];
+  };
+  nix.daemonCPUSchedPolicy = "other";
 
   time.timeZone = "America/Sao_Paulo";
 
@@ -103,4 +117,3 @@
 
   system.stateVersion = "27.05";
 }
-
