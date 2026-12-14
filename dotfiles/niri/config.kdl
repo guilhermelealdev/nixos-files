@@ -125,12 +125,8 @@ binds {
     Mod+R { spawn-sh "niri msg action load-config-file"; }
 
     Mod+F1 { spawn "fuzzel"; }
-    Mod+W  { spawn "fuzzel" "--show" "windows"; }
-    Mod+P  { spawn "fuzzel" "--show" "run"; }
-    Mod+S  { spawn "fuzzel" "--show" "ssh"; } 
 
     Alt+Space { spawn "kitty"; }
-    Mod+Backspace { spawn "kitty"; }
     Mod+Y { spawn "kitty" "-e" "yazi"; }
 
     Mod+D { spawn "equibop"; }
@@ -141,39 +137,31 @@ binds {
     Mod+Shift+E { quit; }
     Mod+Q { close-window; }
 
-    Mod+Tab { focus-column-right; }
-    Mod+Left { focus-column-left; }
-    Mod+Right { focus-column-right; }
-
-    Alt+Left { focus-column-left; }
-    Alt+Right { focus-column-right; }
-    Alt+Up { focus-window-up; }
-    Alt+Down { focus-window-down; }
-
+    Alt+h { focus-column-left; }
+    Alt+l { focus-column-right; }
+    Alt+k { focus-window-up; }
+    Alt+j { focus-window-down; }
     Mod+Home { focus-column-first; }
-    Mod+End  { focus-column-last; }
     Mod+Ctrl+Home { move-column-to-first; }
-    Mod+Ctrl+End  { move-column-to-last; }
+    Mod+Ctrl+End { move-column-to-last; }
     Mod+C { center-column; }
 
-    Mod+Shift+Left { move-column-left; }
-    Mod+Shift+Right { move-column-right; }
-    Mod+Shift+Up { move-window-up; }
-    Mod+Shift+Down { move-window-down; }
+    Alt+Shift+h { move-column-left; }
+    Alt+Shift+l { move-column-right; }
+    Alt+Shift+k { move-window-up; }
+    Alt+Shift+j { move-window-down; }
 
     Alt+F { maximize-column; }
     Mod+F { fullscreen-window; }
-
     Mod+Shift+F { toggle-window-floating; }
     Mod+O { toggle-overview; }
 
     Mod+E { expand-column-to-available-width; }
     Mod+X { switch-preset-column-width; }
-    Mod+N { switch-preset-column-width; }
     Mod+Shift+Return { toggle-column-tabbed-display; }
 
-    Mod+Up { focus-workspace-up; }
-    Mod+Down { focus-workspace-down; }
+    Mod+J { focus-workspace-up; }
+    Mod+K { focus-workspace-down; }
 
     Mod+1 { focus-workspace 1; }
     Mod+2 { focus-workspace 2; }
@@ -185,8 +173,18 @@ binds {
     Mod+8 { focus-workspace 8; }
     Mod+9 { focus-workspace 9; }
 
-    Mod+Ctrl+Up { move-window-to-workspace-up focus=false; }
-    Mod+Ctrl+Down { move-window-to-workspace-down focus=false; }
+    Mod+Ctrl+J { move-window-to-workspace-up focus=false; }
+    Mod+Ctrl+K { move-window-to-workspace-down focus=false; }
+
+    Mod+Ctrl+1 { move-column-to-workspace 1 focus=false; }
+    Mod+Ctrl+2 { move-column-to-workspace 2 focus=false; }
+    Mod+Ctrl+3 { move-column-to-workspace 3 focus=false; }
+    Mod+Ctrl+4 { move-column-to-workspace 4 focus=false; }
+    Mod+Ctrl+5 { move-column-to-workspace 5 focus=false; }
+    Mod+Ctrl+6 { move-column-to-workspace 6 focus=false; }
+    Mod+Ctrl+7 { move-column-to-workspace 7 focus=false; }
+    Mod+Ctrl+8 { move-column-to-workspace 8 focus=false; }
+    Mod+Ctrl+9 { move-column-to-workspace 9 focus=false; }
 
     Mod+Alt+1 { move-window-to-workspace 1 focus=false; }
     Mod+Alt+2 { move-window-to-workspace 2 focus=false; }
@@ -200,16 +198,6 @@ binds {
 
     Mod+Ctrl+Shift+Up { move-column-to-workspace-up focus=false; }
     Mod+Ctrl+Shift+Down { move-column-to-workspace-down focus=false; }
-
-    Mod+Ctrl+1 { move-column-to-workspace 1 focus=false; }
-    Mod+Ctrl+2 { move-column-to-workspace 2 focus=false; }
-    Mod+Ctrl+3 { move-column-to-workspace 3 focus=false; }
-    Mod+Ctrl+4 { move-column-to-workspace 4 focus=false; }
-    Mod+Ctrl+5 { move-column-to-workspace 5 focus=false; }
-    Mod+Ctrl+6 { move-column-to-workspace 6 focus=false; }
-    Mod+Ctrl+7 { move-column-to-workspace 7 focus=false; }
-    Mod+Ctrl+8 { move-column-to-workspace 8 focus=false; }
-    Mod+Ctrl+9 { move-column-to-workspace 9 focus=false; }
 
     Mod+Comma { focus-monitor-left; }
     Mod+Period { focus-monitor-right; }

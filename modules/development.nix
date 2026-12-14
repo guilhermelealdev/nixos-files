@@ -24,6 +24,8 @@
     nixfmt
 
     eclipses.eclipse-jee
+
+    postman
   ];
 
   programs.nix-ld.enable = true;
@@ -44,4 +46,3 @@
   systemd.services.docker.wantedBy = lib.mkForce [ ];
   systemd.services.mysql.wantedBy = lib.mkForce [ ];
 }
-

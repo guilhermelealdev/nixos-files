@@ -1,0 +1,72 @@
+# Niri Keybinds Cheatsheet
+
+## Applications
+Alt+Space            Terminal (kitty)
+Mod+Y                File manager (yazi)
+Mod+F1               Launcher (fuzzel)
+Mod+D                Equibop
+Mod+B                Firefox
+Mod+Shift+C          VS Code
+Mod+M                Spotify
+Mod+Z                Noctalia
+
+## Focus
+Alt+h                Focus column left
+Alt+l                Focus column right
+Alt+k                Focus window up
+Alt+j                Focus window down
+Mod+Home             Focus first column
+Mod+C                Center column
+
+## Move
+Alt+Shift+h          Move column left
+Alt+Shift+l          Move column right
+Alt+Shift+k          Move window up
+Alt+Shift+j          Move window down
+Mod+Ctrl+Home        Move column to first
+Mod+Ctrl+End         Move column to last
+
+## Windows
+Mod+Q                Close window
+Mod+F                Fullscreen
+Alt+F                Maximize column
+Mod+Shift+F          Toggle floating
+Mod+O                Toggle overview
+Mod+E                Expand column
+Mod+X                Cycle preset width
+Mod+Shift+Return     Toggle tabbed display
+
+## Workspaces
+Mod+J / Mod+K                 Focus workspace up / down
+Mod+1..9                      Focus workspace 1-9
+Mod+Ctrl+J / Mod+Ctrl+K       Move window to workspace up / down
+Mod+Ctrl+1..9                 Move column to workspace 1-9
+Mod+Alt+1..9                  Move window to workspace 1-9
+Mod+Ctrl+Shift+Up / Down      Move column to workspace up / down
+Mod+WheelScrollUp / Down      Focus workspace up / down
+Mod+Shift+WheelScrollUp/Down  Move window to workspace up / down
+
+## Monitors
+Mod+Comma / Mod+Period            Focus monitor left / right
+Mod+Shift+Comma / Mod+Shift+Period  Move column to monitor left / right
+
+## Floating Window
+Mod+Ctrl+Alt+Up / Down     Move floating window Y +/-50
+Mod+Ctrl+Alt+Left / Right  Move floating window X +/-50
+Mod+Ctrl+Alt+Comma / Period  Resize height +/-10%
+Mod+Ctrl+Alt+Home / End      Resize width +/-10%
+
+## Clipboard
+Mod+V                Clipboard history
+Mod+Shift+V          Wipe clipboard history
+
+## Screenshots
+Alt+F1               Region -> clipboard
+Alt+F2               Region -> file
+Print                Screenshot
+Mod+Print            Screenshot screen
+Mod+Shift+Print      Screenshot window
+
+## Session
+Mod+R                Reload config
+Mod+Shift+E          Quit Niri

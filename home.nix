@@ -160,12 +160,28 @@ in
     };
 
     mocktail-nightly = {
-      name = "Mocktail (nightly)";
+      name = "Mocktail (Nightly)";
       comment = "Roblox compatibility runtime (Nightly)";
       exec = "${mocktail-nightly}/bin/mocktail";
       icon = "mocktail";
       terminal = false;
       categories = [ "Game" ];
+    };
+  };
+  systemd.user.services.nvidia-overclock = {
+    Unit = {
+      Description = "Apply NVIDIA Overclock";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "oneshot";
+      Environment = "DISPLAY=:0";
+      ExecStartPre = "${pkgs.xorg.xhost}/bin/xhost +SI:localuser:root";
+      ExecStart = "/run/wrappers/bin/sudo DISPLAY=:0 ${pkgs.linuxPackages_zen.nvidiaPackages.legacy_580.settings}/bin/nvidia-settings -a '[gpu:0]/GPUGraphicsClockOffsetAllPerformanceLevels=50' -a '[gpu:0]/GPUMemoryTransferRateOffsetAllPerformanceLevels=100'";
     };
   };
 }
