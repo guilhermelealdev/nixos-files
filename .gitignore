@@ -6,3 +6,5 @@ result-*
 *~
 .DS_Store
 hardware-configuration.nix
+.mailmap
+*_hidden_message*
