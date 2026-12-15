@@ -25,6 +25,8 @@ let
       });
 in
 {
+  imports = [ inputs.walker.homeManagerModules.default ];
+
   home.username = "solverv";
   home.homeDirectory = "/home/solverv";
   home.stateVersion = "27.05";
@@ -43,47 +45,113 @@ in
       };
     };
 
-    fuzzel = {
+    walker = {
       enable = true;
-      settings = {
-        main = {
-          font = "FiraCode Nerd Font:size=13";
-          dpi-aware = "no";
-          prompt = ''"󰍉  "'';
-          placeholder = "run...";
-          lines = 10;
-          width = 62;
-          horizontal-pad = 24;
-          vertical-pad = 20;
-          inner-pad = 16;
-          line-height = 32;
-          image-size-ratio = 0.45;
-          letter-spacing = 0;
-          layer = "overlay";
-          exit-on-keyboard-focus-loss = "yes";
+      runAsService = true;
+
+      config = {
+        close_when_open = true;
+        theme = "omarchy-default";
+        hotreload_theme = true;
+        force_keyboard_focus = true;
+
+        list.max_entries = 200;
+
+        search.placeholder = " Search...";
+
+        builtins = {
+          hyprland_keybinds = {
+            path = "~/.config/hypr/hyprland.conf";
+            hidden = true;
+          };
+
+          applications = {
+            launch_prefix = "uwsm app -- ";
+            placeholder = " Search...";
+            prioritize_new = false;
+            context_aware = false;
+            show_sub_when_single = false;
+            history = false;
+            icon = "";
+            hidden = true;
+          };
+
+          bookmarks = {
+            hidden = true;
+            entries = [
+              {
+                label = "Omarchy - Github";
+                url = "https://github.com/basecamp/omarchy";
+                keywords = [
+                  "omarchy"
+                  "github"
+                ];
+              }
+              {
+                label = "Omarchy Manual";
+                url = "https://manuals.omamix.org/2/the-omarchy-manual";
+                keywords = [ "omarchy" ];
+              }
+            ];
+          };
+
+          calc = {
+            name = "Calculator";
+            icon = "";
+            min_chars = 3;
+            prefix = "=";
+          };
+
+          windows = {
+            switcher_only = true;
+            hidden = true;
+          };
+
+          clipboard.hidden = true;
+          commands.hidden = true;
+          custom_commands.hidden = true;
+
+          emojis = {
+            name = "Emojis";
+            icon = "";
+            prefix = ":";
+          };
+
+          symbols = {
+            after_copy = "";
+            hidden = true;
+          };
+
+          finder = {
+            use_fd = true;
+            cmd_alt = "xdg-open $(dirname ~/%RESULT%)";
+            icon = "file";
+            name = "Finder";
+            preview_images = true;
+            hidden = false;
+            prefix = ".";
+          };
+
+          runner = {
+            shell_config = "";
+            switcher_only = true;
+            hidden = true;
+          };
+
+          ssh.hidden = true;
+
+          websearch = {
+            switcher_only = true;
+            hidden = true;
+          };
+
+          translation.hidden = true;
         };
-        colors = {
-          background = "090a0cf2";
-          text = "d4d4d8ff";
-          prompt = "b48beaff";
-          placeholder = "52525bff";
-          input = "f4f4f5ff";
-          match = "c4b5fdff";
-          selection = "1f1d2bff";
-          selection-text = "fafafaff";
-          selection-match = "c4b5fdff";
-        };
-        border = {
-          width = 0;
-          radius = 6;
-        };
-        key-bindings = {
-          cancel = "Escape Control+g";
-          execute = "Return KP_Enter Control+y";
-          prev = "Up Control+p Control+k";
-          next = "Down Control+n Control+j";
-          prev-with-wrap = "none";
-          next-with-wrap = "none";
+
+        niri = {
+          launch_on_empty_workspace = true;
+          launch_on_startup = true;
+          cmd_on_esc = "niri msg action focus-workspace-previous";
         };
       };
     };
@@ -153,6 +221,8 @@ in
   };
 
   xdg.configFile = {
+    "walker/themes".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/walker/themes";
+
     "fastfetch" = {
       source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/fastfetch";
       force = true;

@@ -124,7 +124,7 @@ spawn-sh-at-startup "wl-paste --watch cliphist store"
 binds {
     Mod+R { spawn-sh "niri msg action load-config-file"; }
 
-    Mod+F1 { spawn "fuzzel"; }
+    Mod+Space { spawn "walker"; }
 
     Alt+Space { spawn "kitty"; }
     Mod+Y { spawn "kitty" "-e" "yazi"; }
@@ -196,25 +196,25 @@ binds {
     Mod+Alt+8 { move-window-to-workspace 8 focus=false; }
     Mod+Alt+9 { move-window-to-workspace 9 focus=false; }
 
-    Mod+Ctrl+Shift+Up { move-column-to-workspace-up focus=false; }
-    Mod+Ctrl+Shift+Down { move-column-to-workspace-down focus=false; }
+    Mod+Shift+J { move-column-to-workspace-up focus=false; }
+    Mod+Shift+K { move-column-to-workspace-down focus=false; }
 
     Mod+Comma { focus-monitor-left; }
     Mod+Period { focus-monitor-right; }
     Mod+Shift+Comma { move-column-to-monitor-left; }
     Mod+Shift+Period { move-column-to-monitor-right; }
 
-    Mod+Ctrl+Alt+Up { spawn-sh "niri msg action move-floating-window --y -50"; }
-    Mod+Ctrl+Alt+Down { spawn-sh "niri msg action move-floating-window --y +50"; }
-    Mod+Ctrl+Alt+Left { spawn-sh "niri msg action move-floating-window --x -50"; }
-    Mod+Ctrl+Alt+Right { spawn-sh "niri msg action move-floating-window --x +50"; }
+    Mod+Alt+Up { spawn-sh "niri msg action move-floating-window --y -50"; }
+    Mod+Alt+Down { spawn-sh "niri msg action move-floating-window --y +50"; }
+    Mod+Alt+Left { spawn-sh "niri msg action move-floating-window --x -50"; }
+    Mod+Alt+Right { spawn-sh "niri msg action move-floating-window --x +50"; }
 
-    Mod+Ctrl+Alt+Comma { set-window-height "-10%"; }
-    Mod+Ctrl+Alt+Period { set-window-height "+10%"; }
-    Mod+Ctrl+Alt+Home { set-window-width "-10%"; }
-    Mod+Ctrl+Alt+End { set-window-width "+10%"; }
+    Mod+Alt+h { set-window-height "-10%"; }
+    Mod+Alt+l { set-window-height "+10%"; }
+    Mod+Alt+k { set-window-width "-10%"; }
+    Mod+Alt+j { set-window-width "+10%"; }
 
-    Mod+V { spawn "fuzzel" "--show" "clipboard"; }
+    Mod+V { spawn "walker" "-m" "clipboard"; }
     Mod+Shift+V { spawn-sh "cliphist wipe"; }
 
     Alt+F1 { spawn-sh "wayfreeze & sleep 0.1; grim -g \"$(slurp -d)\" - | wl-copy; pkill wayfreeze"; }
@@ -255,17 +255,6 @@ window-rule {
 window-rule {
     match app-id="pavucontrol"
     open-floating true
-}
-
-layer-rule {
-    match namespace="^fuzzel$"
-    shadow {
-        on
-        softness 0
-        spread 4
-        offset x=6 y=6
-        color "#000000cc"
-    }
 }
 
 layer-rule {

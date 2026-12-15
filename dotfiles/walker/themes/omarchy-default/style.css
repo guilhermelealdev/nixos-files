@@ -1,0 +1,132 @@
+window {
+    background: transparent;
+}
+
+.box-wrapper {
+    background-color: #16161a;
+    color: #e4e4e7;
+    border: 3px solid #d4d4d8;
+    border-radius: 0;
+    padding: 14px 16px;
+    min-width: 620px;
+    box-shadow: none;
+}
+
+.search-container {
+    background-color: #111114;
+    background-image: none;
+    border: 2px solid #3f3f46;
+    border-radius: 0;
+    padding: 8px 12px;
+    margin-bottom: 10px;
+}
+
+.input {
+    background-color: transparent;
+    background-image: none;
+    color: #f4f4f5;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    margin: 0;
+    font-family: "FiraCode Nerd Font";
+    font-size: 14px;
+    outline: none;
+    box-shadow: none;
+}
+
+.input:focus {
+    border: none;
+    outline: none;
+    box-shadow: none;
+}
+
+list,
+.list,
+listbox,
+listview,
+scrolledwindow,
+viewport {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 0;
+    outline: none;
+    box-shadow: none;
+}
+
+list > row,
+listbox > row,
+listview > row,
+row,
+child {
+    background-color: transparent;
+    background-image: none;
+    color: #e4e4e7;
+    border: none;
+    border-radius: 0;
+    padding: 6px 8px;
+    margin: 1px 0;
+    outline: none;
+    box-shadow: none;
+}
+
+row:hover,
+child:hover {
+    background-color: #222228;
+}
+
+row:selected,
+listview > row:selected,
+child:selected {
+    background-color: #27272f;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+}
+
+.item-box {
+    background-color: transparent;
+    padding: 2px 4px;
+}
+
+.item-text {
+    color: #e4e4e7;
+    font-family: "FiraCode Nerd Font";
+    font-size: 14px;
+    font-weight: 500;
+}
+
+child:selected .item-text,
+row:selected .item-text {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.item-subtext {
+    color: #a1a1aa;
+    font-family: "FiraCode Nerd Font";
+    font-size: 11px;
+}
+
+child:selected .item-subtext,
+row:selected .item-subtext {
+    color: #d4d4d8;
+}
+
+.item-image {
+    margin-right: 10px;
+}
+
+.keybind-hints,
+.keybind {
+    color: #a1a1aa;
+    background-color: #111114;
+    background-image: none;
+    border: 2px solid #27272a;
+    border-radius: 0;
+    padding: 3px 7px;
+    margin-top: 8px;
+    font-family: "FiraCode Nerd Font";
+    font-size: 11px;
+}

@@ -112,18 +112,6 @@
       }
     '';
 
-  security.sudo.extraRules = [
-    {
-      users = [ "solverv" ];
-      commands = [
-        {
-          command = "${config.hardware.nvidia.package.settings}/bin/nvidia-settings";
-          options = [ "NOPASSWD" ];
-        }
-      ];
-    }
-  ];
-
   nixpkgs.config.allowUnfree = true;
   nixpkgs.config.allowBroken = true;
 
