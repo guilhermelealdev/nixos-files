@@ -137,8 +137,8 @@ binds {
     Mod+Shift+E { quit; }
     Mod+Q { close-window; }
 
-    Alt+h { focus-column-left; }
-    Alt+l { focus-column-right; }
+    Mod+h { focus-column-left; }
+    Mod+l { focus-column-right; }
     Alt+k { focus-window-up; }
     Alt+j { focus-window-down; }
     Mod+Home { focus-column-first; }
