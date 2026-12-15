@@ -1,8 +1,0 @@
-result
-result-*
-.direnv/
-*.swp
-*.swo
-*~
-.DS_Store
-hardware-configuration.nix
