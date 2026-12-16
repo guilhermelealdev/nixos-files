@@ -7,7 +7,6 @@
 
 {
   environment.systemPackages = with pkgs; [
-    vscodium
     jdk21
     spring-boot-cli
     docker
