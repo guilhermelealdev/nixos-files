@@ -11,12 +11,12 @@ function M.setup()
     base06 = '#e2e2e2',
     base07 = '#e2e2e2',
     base08 = '#ffb4ab',
-    base09 = '#e2bbdc',
-    base0A = '#c1c6dd',
-    base0B = '#b4c5ff',
-    base0C = '#e2bbdc',
-    base0D = '#b4c5ff',
-    base0E = '#c1c6dd',
+    base09 = '#e2bbdb',
+    base0A = '#c1c5dd',
+    base0B = '#b4c4ff',
+    base0C = '#e2bbdb',
+    base0D = '#b4c4ff',
+    base0E = '#c1c5dd',
     base0F = '#dde1f9',
   })
 
@@ -29,24 +29,24 @@ function M.setup()
   hi('TelescopeBorder',         { fg = '#919191',             bg = '#131313' })
   hi('TelescopePromptNormal',   { fg = '#e2e2e2',          bg = '#131313' })
   hi('TelescopePromptBorder',   { fg = '#919191',             bg = '#131313' })
-  hi('TelescopePromptPrefix',   { fg = '#b4c5ff',             bg = '#131313' })
+  hi('TelescopePromptPrefix',   { fg = '#b4c4ff',             bg = '#131313' })
   hi('TelescopePromptCounter',  { fg = '#c6c6c6',  bg = '#131313' })
-  hi('TelescopePromptTitle',    { fg = '#131313',             bg = '#b4c5ff' })
-  hi('TelescopePreviewTitle',   { fg = '#131313',             bg = '#c1c6dd' })
-  hi('TelescopeResultsTitle',   { fg = '#131313',             bg = '#e2bbdc' })
+  hi('TelescopePromptTitle',    { fg = '#131313',             bg = '#b4c4ff' })
+  hi('TelescopePreviewTitle',   { fg = '#131313',             bg = '#c1c5dd' })
+  hi('TelescopeResultsTitle',   { fg = '#131313',             bg = '#e2bbdb' })
   hi('TelescopeSelection',      { fg = '#e2e2e2',          bg = '#2a2a2a' })
-  hi('TelescopeSelectionCaret', { fg = '#b4c5ff',             bg = '#2a2a2a' })
-  hi('TelescopeMatching',       { fg = '#b4c5ff',             bold = true })
+  hi('TelescopeSelectionCaret', { fg = '#b4c4ff',             bg = '#2a2a2a' })
+  hi('TelescopeMatching',       { fg = '#b4c4ff',             bold = true })
 
   -- mini.pick
   hi('MiniPickNormal',         { fg = '#e2e2e2',          bg = '#131313' })
   hi('MiniPickBorder',         { fg = '#919191',             bg = '#131313' })
   hi('MiniPickPrompt',   { fg = '#e2e2e2',          bg = '#131313' })
-  hi('MiniPickPromptPrefix',   { fg = '#b4c5ff',             bg = '#131313' })
-  hi('MiniPickBorderText',    { fg = '#131313',             bg = '#b4c5ff' })
+  hi('MiniPickPromptPrefix',   { fg = '#b4c4ff',             bg = '#131313' })
+  hi('MiniPickBorderText',    { fg = '#131313',             bg = '#b4c4ff' })
   hi('MiniPickMatchCurrent',      { fg = '#e2e2e2',          bg = '#2a2a2a' })
-  hi('MiniPickPromptCaret', { fg = '#b4c5ff',             bg = '#2a2a2a' })
-  hi('MiniPickMatchRanges',       { fg = '#b4c5ff',             bold = true })
+  hi('MiniPickPromptCaret', { fg = '#b4c4ff',             bg = '#2a2a2a' })
+  hi('MiniPickMatchRanges',       { fg = '#b4c4ff',             bold = true })
 end
 
 -- Register a signal handler for SIGUSR1 (matugen updates).

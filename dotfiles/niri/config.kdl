@@ -1,8 +1,8 @@
 environment {
     QT_QPA_PLATFORM "wayland"
-    XCURSOR_THEME "catppuccin-mocha-sky-cursors"
+    XCURSOR_THEME "Bibata-Modern-Classic"
     XCURSOR_SIZE "24"
-    XCURSOR_PATH "/usr/share/icons:/usr/share/pixmaps:/home/solverv/.local/share/icons:/home/solverv/.icons"
+    XCURSOR_PATH "/run/current-system/sw/share/icons:/home/solverv/.nix-profile/share/icons:/usr/share/icons:/usr/share/pixmaps:/home/solverv/.local/share/icons:/home/solverv/.icons"
 }
 
 output "HDMI-A-1" {
@@ -25,33 +25,31 @@ window-rule {
 
 window-rule {
     match app-id="^equibop$"
-    opacity 0.85 
-    background-effect{
-      blur true
+    opacity 0.85
+    background-effect {
+        blur true
     }
 }
 
 window-rule {
     match app-id="^codium$"
-    opacity 0.7 
-    background-effect{
-      blur true
+    opacity 0.7
+    background-effect {
+        blur true
     }
 }
-
 
 window-rule {
     match app-id="^zen$"
     opacity 0.9
     draw-border-with-background false
-    background-effect{
-      blur true
+    background-effect {
+        blur true
     }
-  }
-
+}
 
 cursor {
-    xcursor-theme "catppuccin-mocha-sky-cursors"
+    xcursor-theme "Bibata-Modern-Classic"
     xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 1000
@@ -89,7 +87,7 @@ layout {
 
     focus-ring {
         width 0
-        active-color "00000000"
+        active-color "#00000000"
         inactive-color "#00000000"
         urgent-color "#00000000"
     }

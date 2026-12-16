@@ -17,19 +17,5 @@
     "net.core.default_qdisc" = "cake";
   };
 
-  services.xserver.videoDrivers = [ "nvidia" ];
-  services.xserver.deviceSection = ''
-    Option "Coolbits" "28"
-  '';
-
-  hardware.nvidia = {
-    modesetting.enable = true;
-    open = false;
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-    powerManagement.enable = true;
-    nvidiaPersistenced = true;
-    nvidiaSettings = true;
-  };
-
   powerManagement.cpuFreqGovernor = "performance";
 }

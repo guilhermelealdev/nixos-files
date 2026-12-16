@@ -19,10 +19,15 @@
   fonts.packages = with pkgs; [ nerd-fonts.fira-code ];
   fonts.fontconfig.defaultFonts.monospace = [ "FiraCode Nerd Font" ];
 
+  environment.sessionVariables = {
+    XCURSOR_THEME = "Bibata-Modern-Classic";
+    XCURSOR_SIZE = "24";
+  };
+
   environment.systemPackages = with pkgs; [
     kitty
     noctalia
-    catppuccin-cursors.mochaSky
+    bibata-cursors
 
     mpv
     imv

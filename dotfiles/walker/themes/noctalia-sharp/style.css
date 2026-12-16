@@ -1,13 +1,13 @@
 @define-color surface #131313;
 @define-color surfaceVariant #474747;
+
 @define-color onSurface #e2e2e2;
 @define-color onSurfaceVariant #c6c6c6;
-@define-color primary #b4c5ff;
-@define-color secondary #c1c6dd;
+
+@define-color primary #b4c4ff;
+@define-color secondary #c1c5dd;
 @define-color error #ffb4ab;
 @define-color outline #919191;
-
-* {
   all: unset;
   font-family: "FiraCode Nerd Font";
   border-radius: 0;
