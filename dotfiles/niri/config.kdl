@@ -23,6 +23,33 @@ window-rule {
     }
 }
 
+window-rule {
+    match app-id="^equibop$"
+    opacity 0.85 
+    background-effect{
+      blur true
+    }
+}
+
+window-rule {
+    match app-id="^codium$"
+    opacity 0.7 
+    background-effect{
+      blur true
+    }
+}
+
+
+window-rule {
+    match app-id="^zen$"
+    opacity 0.9
+    draw-border-with-background false
+    background-effect{
+      blur true
+    }
+  }
+
+
 cursor {
     xcursor-theme "catppuccin-mocha-sky-cursors"
     xcursor-size 24
@@ -56,15 +83,15 @@ input {
 }
 
 layout {
-    gaps 10
+    gaps 25
 
     default-column-width { proportion 0.55; }
 
     focus-ring {
-        width 1
-        active-color "#ffffff20"
+        width 0
+        active-color "00000000"
         inactive-color "#00000000"
-        urgent-color "#9b000040"
+        urgent-color "#00000000"
     }
 
     border {
@@ -233,7 +260,6 @@ binds {
 }
 
 window-rule {
-    geometry-corner-radius 12
     clip-to-geometry true
 }
 
@@ -265,7 +291,7 @@ layer-rule {
         softness 40
         spread 5
         offset x=0 y=5
-        color "#00000064"
+        color "#00000000"
     }
 }
 

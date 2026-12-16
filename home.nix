@@ -51,7 +51,7 @@ in
 
       config = {
         close_when_open = true;
-        theme = "omarchy-default";
+        theme = "noctalia-sharp";
         hotreload_theme = true;
         force_keyboard_focus = true;
 
@@ -150,7 +150,7 @@ in
 
         niri = {
           launch_on_empty_workspace = true;
-          launch_on_startup = true;
+          launch_on_startup = false;
           cmd_on_esc = "niri msg action focus-workspace-previous";
         };
       };
@@ -270,4 +270,19 @@ in
       categories = [ "Game" ];
     };
   };
+
+  systemd.user.paths.walker-noctalia-sync = {
+    Unit.Description = "Sync Noctalia colors into walker noctalia-sharp theme";
+    Path.PathModified = "%h/.config/walker/themes/noctalia/style.css";
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
+  systemd.user.services.walker-noctalia-sync = {
+    Unit.Description = "Update walker noctalia-sharp colors from Noctalia";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.bash}/bin/bash -c 'head -n 10 %h/.config/walker/themes/noctalia/style.css > %h/.config/nixos-files/dotfiles/walker/themes/noctalia-sharp/style.css.tmp && tail -n +11 %h/.config/nixos-files/dotfiles/walker/themes/noctalia-sharp/style.css >> %h/.config/nixos-files/dotfiles/walker/themes/noctalia-sharp/style.css.tmp && mv %h/.config/nixos-files/dotfiles/walker/themes/noctalia-sharp/style.css.tmp %h/.config/nixos-files/dotfiles/walker/themes/noctalia-sharp/style.css'";
+    };
+  };
+
 }

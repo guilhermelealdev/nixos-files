@@ -1,0 +1,195 @@
+@define-color surface #131313;
+@define-color surfaceVariant #474747;
+@define-color onSurface #e2e2e2;
+@define-color onSurfaceVariant #c6c6c6;
+@define-color primary #b4c5ff;
+@define-color secondary #c1c6dd;
+@define-color error #ffb4ab;
+@define-color outline #919191;
+
+* {
+  all: unset;
+  font-family: "FiraCode Nerd Font";
+  border-radius: 0;
+}
+
+.normal-icons {
+  -gtk-icon-size: 16px;
+}
+
+.large-icons {
+  -gtk-icon-size: 36px;
+}
+
+scrollbar {
+  opacity: 0;
+}
+
+window {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.box-wrapper {
+  background-color: @surface;
+  color: @primary;
+  padding: 16px;
+  border-radius: 0;
+  border: 2px solid @primary;
+  box-shadow: none;
+}
+
+.box,
+.content-container,
+.placeholder,
+.scroll,
+.list,
+.preview-box,
+.elephant-hint,
+child {
+  background-color: @surface;
+  color: @primary;
+  padding: 0;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.search-container {
+  background-color: @surface;
+  border-radius: 0;
+  border: 2px solid @primary;
+  box-shadow: none;
+}
+
+.input placeholder {
+  color: alpha(@primary, 0.5);
+}
+
+.input {
+  background-color: @surface;
+  color: @primary;
+  caret-color: @primary;
+  padding: 10px;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+}
+
+.item-box {
+  background-color: @surface;
+  border-radius: 0;
+  padding: 10px;
+  box-shadow: none;
+}
+
+.item-quick-activation {
+  background-color: @primary;
+  border-radius: 0;
+  padding: 10px;
+  color: @surface;
+  box-shadow: none;
+}
+
+child:hover .item-box,
+child:selected .item-box {
+  background-color: @primary;
+  border-radius: 0;
+}
+
+child:hover .item-text,
+child:selected .item-text,
+child:hover .item-subtext,
+child:selected .item-subtext {
+  color: @surface;
+}
+
+.item-text-box {
+  background-color: transparent;
+  border-radius: 0;
+}
+
+.item-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: @primary;
+}
+
+.item-subtext {
+  font-size: 12px;
+  opacity: 0.75;
+  color: @primary;
+}
+
+.providerlist .item-subtext {
+  font-size: unset;
+  opacity: 0.75;
+}
+
+.item-image-text {
+  font-size: 28px;
+  color: @primary;
+}
+
+.preview {
+  background-color: @surface;
+  border-top: 2px solid @primary;
+  padding: 10px;
+  border-radius: 0;
+  color: @primary;
+}
+
+.calc .item-text {
+  font-size: 24px;
+}
+
+.symbols .item-image {
+  font-size: 24px;
+}
+
+.todo.done .item-text-box {
+  opacity: 0.25;
+}
+
+.todo.urgent {
+  font-size: 24px;
+}
+
+.todo.active {
+  font-weight: bold;
+}
+
+.preview .large-icons {
+  -gtk-icon-size: 64px;
+}
+
+.keybinds-wrapper,
+.keybinds {
+  background-color: @surface;
+  border-radius: 0;
+  font-size: 12px;
+  color: @primary;
+}
+
+.keybind {
+  background-color: @surface;
+  color: @primary;
+  border-radius: 0;
+}
+
+.keybind-bind {
+  font-weight: bold;
+  text-transform: lowercase;
+}
+
+.error {
+  padding: 10px;
+  background-color: @error;
+  color: @surface;
+  border-radius: 0;
+}
+
+:not(.calc).current {
+  font-style: italic;
+}
