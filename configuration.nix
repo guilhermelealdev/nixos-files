@@ -23,25 +23,20 @@
   networking.networkmanager.enable = true;
 
   nix.settings = {
-    experimental-features = [
-      "nix-command"
-      "flakes"
-    ];
-    max-jobs = 2;
-    cores = 2;
+    max-jobs = "auto";
+    cores = 0;
+    http-connections = 50;
+    auto-optimise-store = true;
     substituters = [
-      "https://cache.nixos.org?priority=10"
-      "https://noctalia.cachix.org"
-      "https://walker.cachix.org"
-      "https://walker-git.cachix.org"
+      "https://cache.nixos.org"
+      "https://nix-community.cachix.org"
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-      "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
-      "walker.cachix.org-1:fG8q+uAaMqhsMxWjwvk0IMb4mFPFLqHjuvfwQxE4oJM="
-      "walker-git.cachix.org-1:vmC0ocfPWh0S/vRAQGtChuiZBTAe4wiKDeyyXM0/7pM="
+      "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
+
   nix.daemonCPUSchedPolicy = "other";
 
   time.timeZone = "America/Sao_Paulo";
@@ -84,6 +79,13 @@
   systemd.oomd.enable = true;
   services.fstrim.enable = true;
 
+  systemd.services."NetworkManager-wait-online".enable = false;
+
+  services.journald.settings.Journal = {
+    SystemMaxUse = "200M";
+    MaxRetentionSec = "14day";
+  };
+
   boot.kernel.sysctl = {
     "vm.swappiness" = 180;
     "vm.page-cluster" = 0;
@@ -94,7 +96,6 @@
   services.graphical-desktop.enable = true;
 
   nixpkgs.config.allowUnfree = true;
-  nixpkgs.config.allowBroken = true;
 
   system.stateVersion = "27.05";
 }

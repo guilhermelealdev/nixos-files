@@ -193,3 +193,7 @@ child:selected .item-subtext {
 :not(.calc).current {
   font-style: italic;
 }
+
+.keybinds {
+  display: none;
+}

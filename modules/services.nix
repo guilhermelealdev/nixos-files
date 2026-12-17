@@ -4,7 +4,7 @@
   nix.gc = {
     automatic = true;
     dates = "weekly";
-    options = "--delete-older-than 7d --delete-generations +5";
+    options = "--delete-older-than 7d";
   };
 
   services.scx-loader = {
@@ -19,11 +19,12 @@
 
   systemd.services.flatpak-repo = {
     wantedBy = [ "multi-user.target" ];
+    after = [ "network-online.target" ];
+    wants = [ "network-online.target" ];
     path = [ pkgs.flatpak ];
     script = ''
       flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
     '';
   };
-
-  systemd.services."NetworkManager-wait-online".enable = false;
 }
+

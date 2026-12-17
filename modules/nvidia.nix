@@ -1,5 +1,8 @@
 { config, pkgs, ... }:
 
+let
+  nvidiaPkg = config.hardware.nvidia.package;
+in
 {
   services.xserver.videoDrivers = [ "nvidia" ];
   services.xserver.deviceSection = ''
@@ -10,7 +13,7 @@
     modesetting.enable = true;
     open = false;
     package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-    powerManagement.enable = true;
+    powerManagement.enable = false;
     nvidiaPersistenced = true;
     nvidiaSettings = true;
   };
@@ -50,8 +53,7 @@
       Service = {
         Type = "oneshot";
         Environment = "DISPLAY=:0";
-        ExecStartPre = "${pkgs.xhost}/bin/xhost +SI:localuser:root";
-        ExecStart = "/run/wrappers/bin/sudo DISPLAY=:0 ${pkgs.linuxPackages_zen.nvidiaPackages.legacy_580.settings}/bin/nvidia-settings -a '[gpu:0]/GPUGraphicsClockOffsetAllPerformanceLevels=50' -a '[gpu:0]/GPUMemoryTransferRateOffsetAllPerformanceLevels=100'";
+        ExecStart = "${nvidiaPkg.settings}/bin/nvidia-settings -a '[gpu:0]/GPUGraphicsClockOffsetAllPerformanceLevels=50' -a '[gpu:0]/GPUMemoryTransferRateOffsetAllPerformanceLevels=100'";
       };
     };
   };

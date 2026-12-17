@@ -1,4 +1,5 @@
 { config, pkgs, ... }:
+
 {
   programs.niri.enable = true;
   services.gvfs.enable = true;
@@ -7,13 +8,13 @@
     mime.defaultApplications = {
       "inode/directory" = [ "luciole.desktop" ];
     };
-  };
-
-  xdg.portal = {
-    enable = true;
-    extraPortals = with pkgs; [
-      xdg-desktop-portal-gtk
-    ];
+    portal = {
+      enable = true;
+      extraPortals = with pkgs; [
+        xdg-desktop-portal-gtk
+        xdg-desktop-portal-gnome
+      ];
+    };
   };
 
   fonts.packages = with pkgs; [ nerd-fonts.fira-code ];

@@ -56,7 +56,7 @@ in
         force_keyboard_focus = true;
 
         list.max_entries = 200;
-
+        hide_action_hints = true;
         search.placeholder = " Search...";
 
         builtins = {
@@ -149,7 +149,7 @@ in
         };
 
         niri = {
-          launch_on_empty_workspace = true;
+          launch_on_empty_workspace = false;
           launch_on_startup = false;
           cmd_on_esc = "niri msg action focus-workspace-previous";
         };
@@ -189,10 +189,11 @@ in
     EDITOR = "nvim";
     VISUAL = "nvim";
     FILE_MANAGER = "luciole";
-    QT_QPA_PLATFORM = "xcb";
+    QT_QPA_PLATFORM = "wayland;xcb";
     MOZ_DISABLE_RDD_SANDBOX = "1";
     XCURSOR_THEME = "Bibata-Modern-Classic";
     XCURSOR_SIZE = "24";
+    XDG_ICON_THEME = "Papirus-Dark";
   };
 
   home.pointerCursor = {
@@ -203,6 +204,23 @@ in
     gtk.enable = true;
     x11.enable = true;
   };
+
+  gtk = {
+    enable = true;
+    iconTheme = {
+      name = "Papirus-Dark";
+      package = pkgs.papirus-icon-theme;
+    };
+  };
+
+  dconf.settings = {
+    "org/gnome/desktop/interface" = {
+      icon-theme = "Papirus-Dark";
+      cursor-theme = "Bibata-Modern-Classic";
+    };
+  };
+
+  xdg.enable = true;
 
   xdg.configFile = {
     "walker/themes".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/walker/themes";
@@ -220,15 +238,23 @@ in
     "starship.toml".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles}/starship/starship.toml";
   };
 
-  home.packages = [
-    pkgs.eza
-    pkgs.bat
-    pkgs.python3
-    pkgs.lua
-    pkgs.starship
-    pkgs.yt-dlp
-    pkgs.ffmpeg
-    pkgs.dbeaver-bin
+  xdg.dataFile."icons/hicolor" = {
+    source = "${mocktail-stable}/share/icons/hicolor";
+    recursive = true;
+  };
+
+  home.packages = with pkgs; [
+    adwaita-icon-theme
+    hicolor-icon-theme
+    papirus-icon-theme
+    eza
+    bat
+    python3
+    lua
+    starship
+    yt-dlp
+    ffmpeg
+    dbeaver-bin
     inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     mocktail-stable
