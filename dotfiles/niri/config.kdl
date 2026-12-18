@@ -40,6 +40,14 @@ window-rule {
 }
 
 window-rule {
+    match app-id=r#"(?i)^spotify$"#
+    opacity 0.65
+    background-effect {
+        blur true
+    }
+}
+
+window-rule {
     match app-id="^zen$"
     opacity 0.9
     draw-border-with-background false

@@ -16,6 +16,5 @@
     slurp
     wayfreeze
     kew
-    spotify
   ];
 }
