@@ -27,11 +27,20 @@ in
 {
   imports = [
     ./modules/noctalia.nix
+    ./modules/ai.nix
+    inputs.sops-nix.homeManagerModules.sops
   ];
 
   home.username = "solverv";
   home.homeDirectory = "/home/solverv";
   home.stateVersion = "27.05";
+
+  sops = {
+    age.keyFile = "${config.home.homeDirectory}/.config/sops/age/keys.txt";
+    defaultSopsFile = ./secrets.yaml;
+    defaultSopsFormat = "yaml";
+    secrets.nvidia_api_key = { };
+  };
 
   programs = {
     git = {

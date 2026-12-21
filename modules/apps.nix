@@ -16,5 +16,7 @@
     slurp
     wayfreeze
     kew
+    proton-vpn
+    wireguard-tools
   ];
 }
