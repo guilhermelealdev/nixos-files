@@ -24,17 +24,6 @@ local function clear_backgrounds()
 end
 
 return {
-  { "ellisonleao/gruvbox.nvim" },
-  {
-    "folke/tokyonight.nvim",
-    opts = {
-      transparent = true,
-      styles = {
-        sidebars = "transparent",
-        floats = "transparent",
-      },
-    },
-  },
   {
     "xiyaowong/transparent.nvim",
     lazy = false,

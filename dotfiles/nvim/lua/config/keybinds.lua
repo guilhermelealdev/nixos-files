@@ -1,4 +1,4 @@
--- Set Space as your leader key (if not already set)
+-- Set Space as your leader key (defined in config.options)
 vim.g.mapleader = " "
 
 -- Map <leader>cd to open the built-in netrw file explorer
