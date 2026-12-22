@@ -429,7 +429,6 @@ in
     ];
 
     theme = spicePkgs.themes.text;
-    colorScheme = "CatppuccinMocha";
   };
 
   systemd.user.paths.walker-noctalia-sync = {
