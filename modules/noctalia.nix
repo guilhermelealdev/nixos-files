@@ -429,6 +429,36 @@ in
     ];
 
     theme = spicePkgs.themes.text;
+    colorScheme = "custom";
+    customColorScheme = {
+      text = "e2e2e2";
+      subtext = "c6c6c6";
+      "main" = "131313";
+      "main-elevated" = "474747";
+      "main-transition" = "474747";
+      highlight = "cbcc58";
+      "highlight-elevated" = "cbcc58";
+      sidebar = "131313";
+      player = "131313";
+      card = "474747";
+      shadow = "131313";
+      "selected-row" = "cbcc58";
+      button = "474747";
+      "button-active" = "cbcc58";
+      "button-disabled" = "919191";
+      "tab-active" = "cbcc58";
+      notification = "cbcc58";
+      "notification-error" = "ffb4ab";
+      equalizer = "cbcc58";
+      misc = "c6c6c6";
+      "play-button" = "cbcc58";
+      "play-button-active" = "cbcc58";
+      "progress-fg" = "cbcc58";
+      "progress-bg" = "474747";
+      heart = "ffb4ab";
+      "pagelink-active" = "cbcc58";
+      "radio-btn-active" = "cbcc58";
+    };
   };
 
   systemd.user.paths.walker-noctalia-sync = {
