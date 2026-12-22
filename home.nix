@@ -94,6 +94,7 @@ in
     XCURSOR_THEME = "Bibata-Modern-Classic";
     XCURSOR_SIZE = "24";
     XDG_ICON_THEME = "Papirus-Dark";
+    LIBVA_DRIVER_NAME = "nvidia";
   };
 
   home.pointerCursor = {
@@ -178,6 +179,22 @@ in
       icon = "mocktail";
       terminal = false;
       categories = [ "Game" ];
+    };
+  };
+
+  systemd.user.services.nvidia-overclock = {
+    Unit = {
+      Description = "Apply NVIDIA Overclock";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+    Service = {
+      Type = "oneshot";
+      Environment = "DISPLAY=:0";
+      ExecStart = "${pkgs.linuxPackages_zen.nvidiaPackages.legacy_580.settings}/bin/nvidia-settings -a '[gpu:0]/GPUGraphicsClockOffsetAllPerformanceLevels=50' -a '[gpu:0]/GPUMemoryTransferRateOffsetAllPerformanceLevels=100'";
     };
   };
 }
